@@ -14,7 +14,7 @@ LABEL \
 	org.opencontainers.image.url="https://github.com/crashvb/rclone-docker"
 
 # Install packages, download files ...
-RUN docker-apt jq rclone
+RUN docker-apt jq logrotate rclone
 
 # Configure: rclone
 ENV \
