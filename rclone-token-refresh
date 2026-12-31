@@ -2,10 +2,7 @@
 
 set -e -o pipefail
 
-function log
-{
-	echo -e "$(date +%Y-%m-%d_%H:%M:%S) | $(basename -- "${0}") |" "$@"
-}
+source /usr/lib/entrypoint.sh
 
 path_config="${RCLONE_CONFIG}/rclone.conf"
 
@@ -18,10 +15,10 @@ while IFS= read -r profile; do
 
 	[[ $exit_code -eq 0 ]] && continue
 
-	log "Profile: ${profile}"
-	log "$(sed --expression="s/^/\t/" <<< "${output}")"
+	logger_error "Profile: ${profile}"
+	logger_error "$(sed --expression="s/^/\t/" <<< "${output}")"
 	if grep --fixed-strings --quiet "Token has been expired or revoked" <<<"${output}"; then
-		log "rclone --config \"${path_config}\" config reconnect \"${profile}:\""
+		logger_error "rclone --config \"${path_config}\" config reconnect \"${profile}:\""
 	fi
 done
 
